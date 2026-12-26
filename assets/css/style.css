@@ -1,270 +1,312 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-
-:root{
+:root {
    --azul01: #0077a9;
    --azul02: #0086bd;
    --azul03: #36aad6;
    --azul04: #8cc7e5;
    --azul05: #deeff9;
-   --branco: #FFFF;
-   --preto: #0000;
+   --branco: #ffffff;
+   --preto: #191919; 
    --cinza: #7c7c7c;
+   --cinza-borda: #ececec;
    --cinza02: #fcfcfc;
 }
-
-    
-
-
 /* CSS - MENU */
 
 html,
-body{
+body {
     width: 100%;
     overflow-x: hidden;
 }
 
-*{
+body {
+    padding-top: 64px; 
+}
+
+* {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
 
-header{
-    border-bottom: 1px solid var(--cinza02);
-    position: relative;
-    z-index: 9999;
-}
-
-.nav-bar{
-    display: flex;
-    justify-content: space-between;
-    padding: 1.5rem 6rem;
-    height: 1.5em;
-    margin:  0 170px;
-    align-items: center;
-}
-
-.logo-bar{
-    display: flex;
-    align-items: center;
-}
-
-.logo-bar img{
-    margin-top: 1px;
-    width: 80px;
-    height: 80px;
-    transform: translateX(200px);
-}
-
-.nav-list{
-    display: flex;
-    align-items: center;
-}
-
-.nav-list ul{
-    display: flex;
-    justify-content: center;
-    list-style: none;
-    gap: 100px;
-}
-
-
-.nav-item{
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 400;
-}
-
-.nav-link{
-    position: relative;
-    z-index: 100000;
-    color: black;
-    text-decoration: none;
-}
-
-
-.login-button button{
-    border: none;
-    background-color: var(--azul01);
-    padding: 15px 20px;
-    border-radius: 40px;
-    transform: translateX(-200px);
-    
-
-}
-
-.login-button button a{
-    text-decoration: none;
-    color: var(--branco);
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-
-.mobile-menu-icon{
-    display: none;
-}
-
-
-.mobile-menu{
-    display: none;
-    
-}
-
-/* CSS - Section 01 - Home */
-
-.section01-home{
-    height: 50rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.section01-home::after{
-     content: "";
-     position: absolute;
-     inset: 0;
-     background: linear-gradient(var(--azul04), var(--azul02), var(--branco));
-     background-repeat: no-repeat;
-     background-size: 100% 100%;
-     background-position: 65% center;
-      filter: contrast(1.08) saturate(1.05);
-}
-
-.section01-home h1{
-    position: relative;
-    z-index: 1;
-    margin-top: 10%;
-    margin-left: 10%;
-    font-size: 2.5rem;
-    color: var(--branco);
-}
-
-.section01-home h2{
-    position: relative;
-    z-index: 1;
-    font-weight: 300;
-    margin-left: 10%;
-    line-height: 5;
-    color: var(--branco);
-}
-
-#imagem-section{
-    position: relative;
-    width: 52rem;
-    z-index: 1;
-    transform: translate(900px, -676.2px);
-}
-
-.div-conta{
-    position: relative;
-    z-index: 1;
-    width: 20rem;
-    height: 8rem;
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px; 
     background-color: var(--branco);
-    margin-left: 10%;
-    padding: 3rem;
-    border-radius: 2rem;
+    border-bottom: 1px solid var(--cinza-borda);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
 }
 
-.div-conta p{
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
+.navbar-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 48px; 
 }
 
-.div-conta input{
-    padding: 1rem;
-    margin-bottom: 0.9rem;
-    border-radius: 1rem;
-    border: 1px solid var(--cinza);
+.logo-bar img {
+    height: 80px; 
+    width: auto;
+    display: block;
 }
 
-.div-conta button{
-    border: none;
-    background-color: var(--azul01);
-    padding: 15px 20px;
-    border-radius: 40px;
-    color: var(--branco);
-}
-/* CSS - Section 02 - Empresas parceiras */
 
-.section02-empresas{
-    background-color: var(--azul01);
-    height: 8rem;
-    text-align: center;
-    padding: 40px 0 0px 0;
-    overflow: hidden;
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.dropdown {
     position: relative;
 }
 
-.section02-empresas::before,
-.section02-empresas::after {
-    content: "";
+.dropdown-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--preto);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.dropdown-btn:hover {
+    color: var(--azul01);
+}
+
+.arrow-icon {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.dropdown.active .arrow-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 220px;
+    background-color: var(--branco);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.dropdown.active .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    padding: 10px 18px;
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--preto);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--azul05);
+    color: var(--azul01);
+}
+
+.btn-abrir-conta {
+    display: inline-block;
+    background-color: var(--azul01);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 22px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-abrir-conta:hover {
+    background-color: var(--azul02);
+}
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 550px; 
+    overflow: hidden;
+    background-color: #000;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
     position: absolute;
     top: 0;
-    width: 80px;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* esquerda */
-.section02-empresas::before {
     left: 0;
-    background: linear-gradient(to right, var(--azul01), transparent);
-}
-
-/* direita */
-.section02-empresas::after {
-    right: 0;
-    background: linear-gradient(to left, var(--azul01), transparent);
-}
-
-.section02-empresas h1{
-    color: var(--branco);
-    font-size: 1rem;
-    margin-bottom: -10px;
-    font-weight: 600;
-}
-
-.logos-wrapper{
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
     display: flex;
-    width: max-content;
-    animation: scroll 35s linear infinite;
-    
-}
-
-.logos{
-    display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    padding-right: 3rem;
 }
 
-.logos img{
-    height: 7rem;
-    transition: .3s;
-    opacity: 0.5s;
+.slide.active {
+    opacity: 1;
+    visibility: visible;
 }
 
-.logos img:hover{
-    transform: scale(1.1);
+.slide-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 1;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 0.2) 100%);
+    z-index: 2;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 5;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 80px;
+    color: var(--branco);
+}
+
+.slide-content h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    max-width: 650px;
+    color: #ffffff;
     opacity: 1;
 }
 
-#ifood{
-    height: 40px;
+.slide-content p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 32px;
+    max-width: 580px;
+    color: #ffffff;
+    opacity: 1;
 }
 
-#natura{
-    height: 40px;
+.btn-slide {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #191919;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 12px;
+    opacity: 1;
 }
 
-@keyframes scroll {
-    0%{transform: translateX(0);}
-    100%{transform: translateX(-30%);}
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.35);
+    border: none;
+    border-radius: 50%;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.slider-arrow svg {
+    width: 24px;
+    height: 24px;
+    stroke: #ffffff;
+}
+
+.prev-arrow { left: 24px; }
+.next-arrow { right: 24px; }
+
+.slider-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.dot.active {
+    background-color: var(--branco);
+    transform: scale(1.2);
 }
 
 /* CSS - Section 03 - Beneficios Aurora Bank */
@@ -318,78 +360,6 @@ header{
     margin-left: 90%;
     cursor: pointer;
 } 
-
-
-/* CSS - Section 04 - Dia a Dia */
-
-.section04-dia-a-dia{
-    height: 50rem;
-    padding: 80px 20px;
-}
-
-
-.div-title{
-    text-align: center;
-    margin-bottom: 80px;
-}
-
-
-.div-title h1{
-    font-size: 2rem;
-    font-weight: 600;   
-}
-
-.div-title h2{
-    display: block;
-    font-size: 1rem;
-    font-weight: 300;
-    margin-bottom: 10px;;
-}
-
-.content{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 80px;
-}
-
-.div-left{
-    flex: 1 ;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-}
-
-.div-dia h1{ 
-    font-size: 2rem;
-    margin-bottom: 8px;
-}
-
-.div-dia h2{
-    font-size: 1rem;
-    font-weight: 300;
-    max-width: 350px;
-    margin-bottom: 23px;
-}
-
-.div-right{
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    
-}
-
-.div-right img{
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
-}
-
-
 
 /* CSS - Section - Empreendedor */
 .section05-empreendedor{
@@ -456,148 +426,6 @@ header{
     font-weight: 300;
     max-width: 350px;
     margin-bottom: 23px;
-}
-
-
-
-/* CSS - Section - Avaliações */
-
-.section-avaliacoes {
-    background: var(--azul01);
-    padding: 60px 80px;
-    color: var(--branco);
-    overflow: hidden;
-    position: relative;
-}
-
-.section-avaliacoes::before,
-.section-avaliacoes::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 100px;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.section-avaliacoes::before {
-    left: 0;
-    background: linear-gradient(to right, var(--azul01), transparent);
-}
-
-.section-avaliacoes::after {
-    right: 0;
-    background: linear-gradient(to left, var(--azul01), transparent);
-}
-
-.header-area {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 45px;
-}
-
-.header-area h2 {
-    font-size: 28px;
-    font-weight: 700;
-}
-
-.avaliacoes-arrows{
-    display: flex;
-    gap: 12px;
-}
-
-.arrow {
-    background: transparent;
-    border: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.arrow img {
-    width: 20px;
-}
-
-.cards-wrapper{
-    display: flex;
-    animation: scrollCards 50s linear infinite;
-    will-change: transform;
-}
-
-.cards {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-@keyframes scrollCards {
-    from{
-        transform: translateX(0);
-    }
-    to{
-        transform: translateX(-100%);
-    }
-}
-
-.card {
-    background: var(--branco);
-    width: 360px;
-    border-radius: 18px;
-    padding: 25px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    color: #000;
-    transition: transform 0.3ms ease, box-shadow 0.3s ease;
-}
-
-.card.hover{
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px var(--cinza);
-}
-
-.topo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-}
-
-.user {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.local {
-    font-size: 13px;
-    color: #777;
-}
-
-.text {
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.stars {
-    display: flex;
-    gap: 4px;
-}
-
-.stars img {
-    width: 18px;
-    height: 18px;
 }
 
 /*CSS - Section - Segurança */
@@ -667,90 +495,6 @@ header{
     line-height: 1.5;
 }
 
-
-/* CSS - Section - Compras */
-.section-compras{
-    height: 40rem;
-}
-
-.div-compras{
-    height: 33rem;
-    width: 70rem;
-    background: linear-gradient(rgba(100, 100, 100, 0.45), rgba(90, 90, 90, 0.45)), url("../images/smiley-man-working-from-home-laptop.jpg");
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
-    margin-left: 18%;
-    border-radius: 2rem;
-
-}
-.div-compras img{
-    margin-top: 25%;
-    margin-left: 10%;
-}
-
-.div-compras h1{
-    color: var(--branco);
-    margin-left: 10%;
-    font-weight: 500;
-
-}
-
-.div-compras h2{
-    color: var(--branco);
-    margin-left: 10%;
-    font-weight: 300;
-}
-
-
-/* CSS - App Aurora */
-.section07-app-aurora{
-    height: 97rem;
-}
-
-.section07-app-aurora img{
-      margin-left: 30%;
-      transform: translateY(-100px);
-}
-
-.section07-app-aurora img:hover{
-    transform: scale(1.1);
-}
-
-.app-frase{
-    text-align: center;
-}
-
-.app-frase h1{
-    font-size: 3rem;
-    line-height: 1.7;
-}
-
-.app-frase h2{
-    font-size: 1.7rem;
-    font-weight: 300;
-    line-height: 2;
-}
-
-.app-frase h3{
-    font-size: 2.2rem;
-    line-height: 2;
-    color: var(--azul02);
-}
-
-
-
-.app-frase button{
-    margin-top: 3%;
-    padding: 10px;
-    width: 20rem;
-    font-size: 1.3rem;
-    border-radius: 20px;
-    border: none;
-    color: var(--branco);
-    background-color: var(--azul01);
-    cursor: pointer;
-}
 /* CSS - Rodapé */
 
 .footer {

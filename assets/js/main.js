@@ -1,56 +1,64 @@
-let count = 1;
-document.getElementById("radio1").checked = true;
+// JS - Slides 
+document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.prev-arrow');
+    const nextBtn = document.querySelector('.next-arrow');
+    
+    let currentSlide = 0;
+    const slideIntervalTime = 5000; 
+    let slideInterval;
 
-setInterval(function() {
-     nextImage();
-},2000);
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
 
-function nextImage() {
-    count++;
-    if(count > 3) {
-        count = 1;
+        if (index >= slides.length) currentSlide = 0;
+        else if (index < 0) currentSlide = slides.length - 1;
+        else currentSlide = index;
+
+        slides[currentSlide].classList.add('active');
+        if (dots[currentSlide]) {
+            dots[currentSlide].classList.add('active');
+        }
     }
 
-    document.getElementById("radio" + count).checked = true;
-
-}
-
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const wrapper = document.querySelector('.cards-wrapper');
-    const btnLeft = document.getElementById('btn-left');
-    const btnRight = document.getElementById('btn-right');
-
-    let scrollAmount = 0;
-    const step = 400;
-
-    function pararAnimacao() {
-        wrapper.style.animation = 'none';
+    function nextSlide() {
+        showSlide(currentSlide + 1);
     }
 
-    function voltarAnimacao() {
-        setTimeout(() => {
-            wrapper.style.animation = 'scrollCards 60s linear infinite';
-        }, 2000);
+    function prevSlide() {
+        showSlide(currentSlide - 1);
     }
 
-    btnRight.addEventListener('click', () => {
-        pararAnimacao();
-        scrollAmount -= step;
-        wrapper.style.transform = `translateX(${scrollAmount}px)`;
-        voltarAnimacao();
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        resetTimer();
     });
 
-    btnLeft.addEventListener('click', () => {
-        pararAnimacao();
-        scrollAmount += step;
-        wrapper.style.transform = `translateX(${scrollAmount}px)`;
-        voltarAnimacao();
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        resetTimer();
     });
 
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+            resetTimer();
+        });
+    });
+
+    function startTimer() {
+        slideInterval = setInterval(nextSlide, slideIntervalTime);
+    }
+
+    function resetTimer() {
+        clearInterval(slideInterval);
+        startTimer();
+    }
+
+    startTimer();
 });
-
 
 /* JS - Menu */
 
