@@ -330,11 +330,11 @@ body {
     flex: 1 1 100px;
     margin: 10px;
     border: 1px solid var(--cinza);
-    height: 10rem;
+    height: 14rem;
     width: 3rem;
     margin: 1rem;
     padding: 2rem;
-    border-radius: 1.5rem;
+    border-radius: 3.5rem;
 }
 
 .cards-beneficios h2{
@@ -361,72 +361,275 @@ body {
     cursor: pointer;
 } 
 
-/* CSS - Section - Empreendedor */
-.section05-empreendedor{
-    height: 52rem;
-    padding: 80px 20px;
+/* SEÇÃO - SOLUÇÕES COMPLETAS */
+.solucoes-section {
+    max-width: 1120px;
+    margin: 80px auto;
+    padding: 0 24px;
 }
 
-.div-title-e{
+.solucoes-titulo {
     text-align: center;
-    margin-bottom: 80px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--preto);
+    margin-bottom: 40px;
 }
 
-.div-title-e h2{
-    display: block;
-    font-size: 1rem;
-    font-weight: 300;
-    margin-bottom: 10px;;
+.solucoes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
 }
 
-.div-title-e h1{
-    font-size: 2rem;
-    font-weight: 600;   
+.solucao-card {
+    background-color: var(--branco);
+    border: 1px solid #d9d9d9;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.content-e{
-    
+.solucao-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+
+.card-wide {
+    grid-column: span 2;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 80px;
+    padding: 0 56px;
+    height: 300px; 
 }
 
-.div-left-e{
-    flex: 1;
+
+.card-invertido {
+    justify-content: flex-end;
+}
+
+.card-info {
+    position: relative;
+    max-width: 480px;
+    z-index: 2; 
+}
+
+.card-tag {
     display: flex;
-    justify-content: center;
-}
-
-.div-left-e img{
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
-}
-
-.div-right-e{
-    flex: 1 ;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
     align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 16px;
 }
 
-.div-empreendedor h1{ 
-    font-size: 2rem;
-    margin-bottom: 8px;
+.card-tag.tag-azul {
     color: var(--azul01);
 }
 
-.div-empreendedor h2{
-    font-size: 1rem;
-    font-weight: 300;
-    max-width: 350px;
-    margin-bottom: 23px;
+.card-tag img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
 }
+
+.card-info h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: var(--cinza);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--preto);
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.card-link:hover {
+    color: var(--azul01);
+    gap: 12px;
+}
+
+.card-link img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    display: block;
+}
+
+
+.card-imagem.img-base {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.card-wide:not(.card-invertido) .card-imagem.img-base {
+    right: 200px;
+}
+
+
+.card-invertido .card-imagem.img-base {
+    left: 150px;
+}
+
+
+.card-imagem.img-base img {
+    height: 300px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transform: scale(1.5);          
+    transform-origin: bottom center;
+}
+
+.card-half {
+    padding: 36px 32px;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-half .card-info {
+    padding: 0;
+    max-width: 240px;
+}
+
+.card-imagem-canto {
+    position: absolute;
+    pointer-events: none;
+}
+
+.img-mao {
+    right: 0;
+    bottom: 0;
+    width: 260px;
+}
+
+.img-mao img {
+    width: 100%;
+    display: block;
+    transform: scale(0.8);
+    transform-origin: bottom right;
+}
+
+.img-cartoes {
+    right: -10px;
+    bottom: -10px;
+    top: -10px;
+    display: flex;
+    align-items: center;
+}
+
+.img-cartoes img {
+    height: 100%;
+    width: auto;
+    display: block;
+    transform: scale(1.0);
+    transform-origin: center right;
+}
+
+/* Section - Cartões */
+.section-cartoes {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 24px;
+    text-align: center;
+    color: var(--preto);
+}
+
+#title-cartoes {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+}
+
+
+.cartoes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    align-items: stretch; 
+}
+
+.cards-cartoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 20px;
+    border-radius: 20px;
+    background-color: var(--branco);
+    border: 1px solid var(--cinza-borda);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cards-cartoes:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.cards-cartoes h1 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--preto);
+    margin-bottom: 20px;
+}
+
+.cards-cartoes .cartao-img {
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    display: block;
+    margin: 0 auto 24px auto;
+    object-fit: contain;
+}
+
+
+.cartao-beneficios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.cartao-beneficios li {
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: var(--cinza);
+    line-height: 1.45;
+}
+
+
+.cards-cartoes .card-link {
+    margin-top: auto;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
 
 /*CSS - Section - Segurança */
 .section06-seguranca{
@@ -493,6 +696,51 @@ body {
     font-size: 14px;
     font-weight: 300;
     line-height: 1.5;
+}
+
+.container-sectionapp{
+    width: 70rem;
+    height: 22rem;
+    border: 2px solid var(--cinza-borda);
+    border-radius: 1rem;
+    margin: 4rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    overflow: hidden;
+}
+
+#celular-app{
+    width: 20rem;
+    object-fit: contain;
+}
+
+.texto-app{
+    width: 60%;
+    color: var(--preto);
+}
+
+.texto-app h1{
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.texto-app h2{
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.div-loja-app{
+    display: flex;
+    gap: 1rem;
+}
+
+#apple-store,
+#play-store{
+    width: 10rem;
 }
 
 /* CSS - Rodapé */
