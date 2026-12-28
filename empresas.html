@@ -8,51 +8,59 @@
      <link rel="shortcut icon" href="assets/images/aurorabank1 4.png" type="image/x-icon">
     </head>
 <body>
-    
+<header class="navbar">
+    <div class="navbar-container">
+        <a href="#home" class="logo-bar">
+            <img src="assets/images/aurorabank1 4.png" alt="Aurora Bank">
+        </a>
 
-   <header>
-        <nav class="nav-bar">
-            <div class="logo-bar">
-                <img src="assets/images/aurorabank1 4.png" alt="">
+        <nav class="nav-links">
+            <div class="dropdown">
+                <button class="dropdown-btn" aria-expanded="false">Para Você<img class="arrow-icon" src="assets/images/icone_seta02.png" alt=""></button>
+                <div class="dropdown-menu">
+                    <a href="#conta-corrente">Conta Corrente</a>
+                    <a href="#cartoes">Cartões de Crédito e Débito</a>
+                    <a href="#investimentos">Investimentos</a>
+                    <a href="#seguros">Seguros</a>
+                </div>
             </div>
-            <div class="nav-list">
-                 <ul>
-                    <li class="nav-item"><a href="index.html" class="nav-link">Home </a></li>
-                    <li class="nav-item"><a href="paravoce.html" class="nav-link">Para Você</a></li>
-                    <li class="nav-item"><a href="empresas.html" class="nav-link">Para sua Empresa</a></li>
-                    <li class="nav-item"><a href="seguranca.html" class="nav-link"> Ajuda e Segurança</a></li>
-                 </ul>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" aria-expanded="false">Aurora Empresas<img class="arrow-icon" src="assets/images/icone_seta02.png" alt=""></button>
+                <div class="dropdown-menu">
+                    <a href="#conta-pj">Conta PJ</a>
+                    <a href="#maquininha">Maquininha e Cobrança</a>
+                    <a href="#credito-empresarial">Crédito Empresarial</a>
+                    <a href="#folha-pagamento">Folha de Pagamento</a>
+                </div>
             </div>
-            <div class="login-button">
-                  <button><a href="#">Abrir conta</a></button>
+
+            <div class="dropdown">
+                <button class="dropdown-btn" aria-expanded="false">Ajuda e Segurança<img class="arrow-icon" src="assets/images/icone_seta02.png" alt="">
+                </button>
+                <div class="dropdown-menu">
+                    <a href="#central-ajuda">Central de Ajuda</a>
+                    <a href="#dicas-seguranca">Dicas de Segurança</a>
+                    <a href="#ouvidoria">Ouvidoria</a>
+                    <a href="#canais-atendimento">Canais de Atendimento</a>
+                </div>
             </div>
         </nav>
 
-         <div class="mobile-menu-icon">
-            <button onclick="menuShow()"><img class="icon" src="assets/images/icons8-cardápio-24.png" alt=""></button>
-          </div>
-
-     <div class="mobile-menu">
-         <ul>
-             <li><a href="index.html">Home</a></li>
-             <li><a href="paravoce.html">Para Você</a></li>
-             <li><a href="empresas.html">Para sua Empresa</a></li>
-             <li><a href="seguranca.html">Ajuda e Segurança</a></li>
-         </ul>
-     </div>
-    </header>  
-
-    <section class="section01-home" id="home">
-        <h1>Abra sua conta no Aurora Bank e <br>descubra um novo nascer financeiro</h1>
-        <h2>Simples, rápido e 100% digital</h2>
-
-        <div class="div-conta">
-            <p>Abra sua conta</p>
-            <input type="text" placeholder="Digite seu CPF">
-            <button>Abrir Conta</button>
+        <div class="login-button">
+            <a href="#abrir-conta" class="btn-abrir-conta">Abrir conta</a>
         </div>
+    </div>
+</header>
 
-        <img src="assets/images/baristav3.png" id="imagem-section" alt="" srcset="">
+    <section class="hero-pessoa-juridica">
+      <img src="assets/images/imagem_slide_pj.png" class="hero-pj-bg" alt="" srcset="">
+      <div class="hero-pj-overlay"></div>
+      <div class="hero-pj-content">
+        <h1>A conta digital que acompanha o seu ritmo</h1>
+        <p>Sem taxas de manutenção, com rendimento automático e tudo o que você precisa no celular</p>
+        <a href="#abrir-conta" class="btn-hero-pj">Abrir minha conta grátis</a>
+      </div>
     </section>
 
      <section class="section03-empresa">
