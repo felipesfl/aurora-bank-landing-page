@@ -163,302 +163,297 @@ body {
     background-color: var(--azul02);
 }
 
-/* CSS - Section 01 - Home */
+/* Section- Home */
 
-.section01-home{
-    height: 50rem;
+.hero-pessoa-fisica{
     position: relative;
+    width: 100%;
+    height: 700px;
+    display: flex;
+    align-items: center;
     overflow: hidden;
+    background-color: var(--preto);
 }
 
-.section01-home::after{
-     content: "";
-     position: absolute;
-     inset: 0;
-     background: linear-gradient(var(--azul03), var(--azul02), var(--azul04));
-     background-repeat: no-repeat;
-     background-size: 100% 100%;
-     background-position: 65% center;
-      filter: contrast(1.08) saturate(1.05);
-}
-
-.section01-home h1{
-    position: relative;
+.hero-pf-bg{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
     z-index: 1;
-    margin-top: 10%;
-    margin-left: 10%;
-    font-size: 2.5rem;
+}
+
+.hero-pf-overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.45) 45%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+    z-index: 2;
+}
+
+.hero-pf-content{
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
     color: var(--branco);
 }
 
-.section01-home h2{
-    position: relative;
-    z-index: 1;
+.hero-pf-content h1{
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: 680px;
+    margin-bottom: 16px;
+}
+
+.hero-pf-content p{
+    font-size: 1.1rem;
     font-weight: 300;
-    margin-left: 10%;
-    line-height: 5;
+    line-height: 1.5;
+    max-width: 500px;
+    margin-bottom: 32px;
     color: var(--branco);
 }
 
-.div-conta{
-    position: relative;
-    z-index: 1;
-    width: 20rem;
-    height: 8rem;
+.btn-hero-pf{
+    display: inline-block;
     background-color: var(--branco);
-    margin-left: 10%;
-    padding: 3rem;
-    border-radius: 2rem;
+    color: var(--preto);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.div-conta p{
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-.div-conta input{
-    padding: 1rem;
-    margin-bottom: 0.9rem;
-    border-radius: 1rem;
-    border: 1px solid var(--cinza);
-}
-
-.div-conta button{
-    border: none;
-    background-color: var(--azul01);
-    padding: 15px 20px;
-    border-radius: 40px;
-    color: var(--branco);
-}
-
-#imagem-section{
-    position: relative;
-    width: 75rem;
-    z-index: 1;
-    transform: translate(900px, -676.2px);
+.btn-hero-pf:hover{
+    background-color: var(--azul05);
+    transform: translateY(-2px);
 }
 
 /* Section 02 - Para Você */
 .section-clientes{
-    height: 50rem;
-    padding: 80px 20px;
-    margin-top: 3%;
-}
-
-
-.div-title{
-    text-align: center;
-    margin-bottom: 80px;
-}
-
-
-
-.div-title h1{
-    font-size: 2rem;
-    font-weight: 600;   
+    padding: 80px 24px;
+    background-color: var(--branco);
+    height: 40rem;
 }
 
 .content{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 60px;
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    gap: 56px;
 }
 
 .div-left{
-    flex: 1 ;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
+    flex: 1;
+    border-radius: 24px;
+    overflow: hidden;
 }
 
-#title-link{
-    font-size: 1.5rem;
-     margin-left: 12%;
-}
-
-#link-voce{
-    color: var(--azul03);
-    font-size: 1rem;
-    font-weight: 300;
-    transform: translateX(-100px);
-    cursor: pointer;
-}
-
-.div-paravoce h1{ 
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-}
-
-.div-paravoce h2{
-    font-size: 1rem;
-    font-weight: 300;
-    max-width: 350px;
-    margin-bottom: 23px;
+.div-left img{
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
 }
 
 .div-right{
     flex: 1;
     display: flex;
-    justify-content: center;
-    
-}
-
-.div-right img{
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
-}
-
-
-/* Section 03 - Clientes 02 */
-.section-clientes02{
-    height: 52rem;
-    padding: 80px 20px;
-}
-
-.div-title-e{
-    text-align: center;
-    margin-bottom: 80px;
-}
-
-.div-title-e h2{
-    display: block;
-    font-size: 1rem;
-    font-weight: 300;
-    margin-bottom: 10px;;
-}
-
-.div-title-e h1{
-    font-size: 2rem;
-    font-weight: 600;   
-}
-
-.content-c{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 80px;
-}
-
-.div-left-c{
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
-
-.div-left-c img{
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
-}
-
-.div-right-c{
-    flex: 1 ;
-    display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: flex-start;
+}
+
+.card-tag{
+    display: inline-flex;
     align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
-.div-paravoce2 h1{ 
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-    color: black;
-}
-
-.div-paravoce2 h2{
-    font-size: 1rem;
-    font-weight: 300;
-    max-width: 350px;
-    margin-bottom: 23px;
-}
-
-/* Section App */
-.container-sectionapp{
-    width: 70rem;
-    height: 22rem;
-    background: var(--azul01);
-    border-radius: 1rem;
-    margin: 4rem auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 4rem;
-    overflow: hidden;
-}
-
-#celular-app{
-    width: 40rem;
+.card-tag img{
+    width: 24px;
+    height: 24px;
     object-fit: contain;
 }
 
-.texto-app{
-    width: 45%;
-    color: white;
+.card-tag span{
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--azul01);
 }
 
-.texto-app h1{
-    font-size: 2rem;
-    margin-bottom: 1rem;
+.div-right h3{
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px;
 }
 
-.texto-app h2{
-    font-size: 1.2rem;
-    font-weight: 300;
-    line-height: 1.5;
-    margin-bottom: 2rem;
+.div-right p{
+   font-size: 0.98rem;
+   font-weight: 400;
+   color: var(--cinza);
+   line-height: 1.6;
+   margin-bottom: 28px;
 }
 
-.div-loja-app{
+.btn-intro-pf{
+    display: inline-block;
+    background-color: var(--azul01);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-intro-pf:hover{
+    background-color: var(--azul02);
+    transform: translateY(-2px);
+}
+
+
+/* Section - Destaques */
+.destaques-grid-section {
+    max-width: 1120px;
+    margin: 64px auto;
+    padding: 0 24px;
+    height: 45rem;
+}
+
+.destaques-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0; 
+    overflow: hidden;
+    border-radius: 16px; 
+}
+
+.destaque-item {
+    position: relative;
+    height: 300px; 
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.destaque-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.destaque-item:hover .destaque-img {
+    transform: scale(1.04);
+}
+
+
+.destaque-icone-padrao {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    width: 28px;
+    height: 28px;
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease;
 }
 
-#apple-store,
-#play-store{
-    width: 10rem;
+.destaque-icone-padrao.icone-topo-direito {
+    bottom: auto;
+    left: auto;
+    top: 18px;
+    right: 20px;
 }
+
+.destaque-icone-padrao img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+.destaque-item:hover .destaque-icone-padrao {
+    opacity: 0;
+}
+
+.destaque-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--azul01);
+    color: var(--branco);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+}
+
+.destaque-overlay img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0; 
+}
+
+.destaque-overlay p {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--branco);
+}
+
+.destaque-item:hover .destaque-overlay {
+    transform: translateY(0);
+}
+
 /* CSS - Section Beneficios */
-
-#title-section{
-    margin-top: 5.5rem;
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 3rem;
-}
 
 .section-beneficios{
     height: 24rem;
     display: flex;
     flex-wrap: wrap;
     padding: 1.5rem;
-
 }
 
 .cards-beneficios{
-    flex: 1 1  200px;
-    margin: 30px;
-    height: 12rem;
-    width: 12rem;
+    flex: 1 1 100px;
+    margin: 10px;
+    border: 1px solid var(--cinza);
+    height: 14rem;
+    width: 3rem;
     margin: 1rem;
     padding: 2rem;
-    border-radius: 1.5rem;
-    background: var(--azul04);
-    margin-left: 4%;
+    border-radius: 3.5rem;
 }
 
-.cards-beneficios h2{
+.cards-benefiicios h2{
     line-height: 1.9rem;
 }
-
 
 #title-beneficios{
     margin-top: 5%;
@@ -471,45 +466,89 @@ body {
     font-size: 1rem;
 }
 
-#image-section{
-    width: 2.2rem;
-}
-
-
-
 /* CSS - Section - Compras */
-.section-compras{
+.section-aplicativo{
+    padding: 80px 24px;
+    background-color: var(--branco);
     height: 40rem;
 }
 
-.div-compras{
-    height: 33rem;
-    width: 70rem;
-    background: linear-gradient(rgba(100, 100, 100, 0.45), rgba(29, 29, 29, 0.45)), url("../images/smiley-man-working-from-home-laptop.jpg");
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
-    margin-left: 25%;
-    border-radius: 2rem;
-
+.content{
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 56px;
 }
 
-.div-compras img{
-    margin-top: 25%;
-    margin-left: 10%;
+.div-rigth{
+    flex: 1;
+    overflow: hidden;
 }
 
-.div-compras h1{
+.div-right img{
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.div-left{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.card-tag img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.card-tag span{
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--azul01);
+}
+
+.div-left h3{
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.div-left p{
+   font-size: 0.98rem;
+   font-weight: 400;
+   color: var(--cinza);
+   line-height: 1.6;
+   margin-bottom: 28px;
+}
+
+.btn-intro-pf{
+    display: inline-block;
+    background-color: var(--azul01);
     color: var(--branco);
-    margin-left: 10%;
-    font-weight: 500;
-
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.div-compras h2{
-    color: var(--branco);
-    margin-left: 10%;
-    font-weight: 300;
+.btn-intro-pf:hover{
+    background-color: var(--azul02);
+    transform: translateY(-2px);
 }
 
 
@@ -585,9 +624,9 @@ body {
 
 /* CSS - Rodapé */
 .footer {
-    background: var(--cinza02);
+    background: var(--preto);
     padding: 60px 6%;
-    color: var(--cinza);
+    color: var(--branco);
 }
 
 .footer-container {
@@ -610,7 +649,7 @@ body {
 }
 
 .footer-cool a {
-    color: #d1d1d1;
+    color: var(--branco);
     text-decoration: none;
     margin-bottom: 10px;
     font-size: 15px;
