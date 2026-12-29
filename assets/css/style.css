@@ -816,425 +816,320 @@ body {
     opacity: 0.7;
 }
 
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--preto);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+@media screen and (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+        order: 3; 
+    }
+
+    .login-button {
+        order: 2;
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .logo-bar {
+        order: 1;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 64px);
+        background-color: var(--branco);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 16px 24px 32px;
+        overflow-y: auto;
+        border-top: 1px solid var(--cinza-borda);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .dropdown {
+        border-bottom: 1px solid var(--cinza-borda);
+    }
+
+    .dropdown-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 16px 4px;
+        font-size: 16px;
+    }
+
+    .dropdown-menu {
+        position: static;
+        border: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0 0 12px 12px;
+        display: none;
+    }
+
+    .dropdown.active .dropdown-menu {
+        display: flex;
+    }
+
+    .dropdown-menu a {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+}
+
 /* Media Queries */
 
-@media screen and (max-width: 1500px){
-    .logo-bar{
-        transform: translateX(-300px);
+@media screen and (max-width: 1024px){
+    .navbar-container{
+        justify-content: space-between;
+        gap: 16px;
     }
 
-    .login-button{
-        transform: translateX(300px);
+    .hero-slider{
+        height: 540px;
     }
 
-    #imagem-section{
-        width: 55rem;
-    }
-}
-
-@media screen and (max-width: 1200px){
-    .nav-bar{
-        padding: 1.5rem 2rem;
-        margin: 0 1rem;
+    .slide-content{
+        padding: 0 56px
     }
 
-    .nav-list{
-        display: none;
+    .slide-content h1{
+        font-size: 2.1rem;
     }
 
-    .nav-button{
-        display: none;
+    .card-wide{
+        padding: 0 36px
     }
 
-    .logo-bar{
-        transform: translateX(-170px);
+    .card-wide:not(.card-invertido) .card-imagem.img-base{
+        right: 24px;
     }
 
-    .mobile-menu-icon{
-        display: block;
-        position: absolute;
-        top: 1.5rem;
-        transform: translateX(1100px);
-        z-index: 30;
+    .card-invertido .card-imagem.img-base{
+         left: 24px;
     }
 
-    .mobile-menu-icon button{
-        background-color: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
+    .card-imagem.img-base img{
+        transform: scale(1.15);
     }
 
-    .login-button{
-        transform: translateX(80px);
-    }
-
-    .mobile-menu{
-        display: none;
-        position: absolute;
-        top: 3.8rem;
-        right: 1.5rem;
-        background: var(--branco);
-        padding: 1rem 1.2rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        z-index: 29;
-        width: 90%;
-        margin-top: 1%;
-    }
-
-    .mobile-menu.open{
-        display: block;
-    }
-
-    .mobile-menu ul {
-        display: flex;
-        flex-direction: column;
-        padding: 1rem 0;
-        margin: 0;
-        list-style: none;
-    }
-
-    .mobile-menu .nav-item{
-        padding: 0.8rem 1.5rem;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .mobile-menu .nav-link{
-        display: block;
-        padding: 0.5rem 0;
-    }
-
-    .section01-home{
-        position: relative;
-        height: 50rem;
-    }
-
-    .section01-home h1{
-        z-index: 999;
-    }
-
-    .section01-home h2{
-        z-index: 999;
-    }
-
-    #imagem-section{
-       width: 51rem;
-        transform: translate(450px, -590px);
-        
-    }
-
-    .div-conta{
-        z-index: 999;
+    .cartoes-grid{
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .section06-seguranca{
-        height: 60rem;
+        height: auto;
+        padding: 3rem 24px;
     }
 
     .content-seguranca{
         flex-direction: column;
+        gap: 32px;
     }
 
-    .div-compras{
-        width: 55rem;
-        margin-left: 15%;
+    .div-left-seguranca img{
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        display: block;
     }
 
-    .app-frase h1{
-        font-size: 2.5rem;
-    }
-
-    .app-frase h2{
-        font-size: 1.5rem;
-    }
-
-    .app-frase h3{
-        font-size: 2rem;
-    }
-
-    .section07-app-aurora img{
-        margin-left: 20%;
+    .container-sectionapp{
+        width: 92%;
+        height: auto;
+        padding: 2.5rem;
+        gap: 24px;
     }
 }
 
-@media screen and (max-width: 850px){
-    .mobile-menu-icon{
-        transform: translateX(750px);
+@media screen and (max-width: 768px){
+    .navbar-container{
+        padding: 0 16px;
+        gap: 12px;
     }
 
-    .section01-home{
-        height: 73rem;
+    .nav-links{
+        display: none;
     }
 
-    #imagem-section{
-        width: 40rem;
-        transform: translate(150px, 2px);
+    .logo-bar img{
+        height: 52px;
     }
 
-    .section03-para-você{
-        height: 30rem;
+    .hero-slider{
+       height: 460px
     }
 
-    #title-section03{
+    .slide-content{
+        padding: 0 24px;
         text-align: center;
-
     }
 
-    .div-conta{
-        margin-left: 25%;
+    .slide-content h1{
+        font-size: 1.65rem;
+        margin: 0 auto 12px;
     }
 
-
-    .cards-beneficios{
-        width: 12rem;
+    .slide-content p {
+        font-size: 0.95rem;
+        margin: 0 auto 24px;
     }
 
-    .section06-seguranca{
-        height: 65rem;
+    .slide-arrow{
+        width: 36px;
+        height: 36px;
     }
 
-    .div-compras{
-        width: 40rem;
-        height: 25rem;
-        margin-left: 13%;
+    .prev-arrow {left: 10px;}
+    .next-arrow{right: 10px;}
+
+    .solucoes-grid{
+        grid-template-columns: 1fr;
     }
 
-    .section-compras{
-        height: 35rem;
-    }
-
-    .app-frase h1{
-        font-size: 2rem;
-    }
-
-    .app-frase h2{
-        font-size: 1.2rem;
-    }
-
-    .app-frase h3{
-        font-size: 1.5rem;
-    }
-
-    .section07-app-aurora{
-        height: 80rem;
-    }
-
-    .section07-app-aurora img{
-        width: 47rem;
-        margin-left: 9%;
-    }
-}
-
-@media screen and (max-width: 550px){
-    .mobile-menu-icon{
-        transform: translateX(450px);
-    }
-
-    .section01-home{
-        height: 80rem;
-    }
-
-    #imagem-section{
-        transform: translate(-15px);
-    }
-
-    .div-conta{
-        margin-left: 10%;
-    }
-
-    .section03-para-você{
-        height: 35rem;
-    }
-
-    .cards-beneficios{
-        height: 12rem;
-    }
-
-    .section04-dia-a-dia{
-        height: 75rem;
-    }
-
-    .content{
-        display: flex;
+    .card-wide{
+        grid-column: span 1;
         flex-direction: column;
+        height: auto;
+        padding: 32px 24px 0;
+        text-align: center;
     }
 
-    .section05-empreendedor{
-        height: 80rem;
+    .card-wide .card-info{
+        max-width: 100%;
+        margin-bottom: 16px;
     }
 
-    .content-e{
+    .card-tag{
+        justify-content: center;
+    }
+
+    .card-imagem.img-base{
+        position: relative;
+        right: auto;
+        left: auto;
+        height: 220px;
+        justify-content: center;
+    }
+
+    .card-imagem.img-base img{
+        height: 220px;
+        transform: scale(1);
+    }
+
+    .card-half{
+        height: auto;
+        padding: 28px 24px;
+    }
+
+    .card-half .card-info{
+        max-width: 100%;
+    }
+
+    .card-imagem-canto{
+        position: relative;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: 100%;
         display: flex;
-        flex-direction: column;
+        justify-content: center;
+        margin-top: 16px;
     }
 
-    .content-seguranca{
-        display: flex;
-        flex-direction: column;
+    .img-mao,
+    .img-cartoes{
+        width: 100%;
+    }
+   
+    .img-mao img,
+    .img-cartoes img{
+        max-width: 220px;
+        height: auto;
+        transform: scale(1);
     }
 
-    .div-left-seguranca img{
-        width: 28rem;
+    .cartoes-grid{
+        grid-template-columns: 1fr;
     }
 
-    .div-compras{
-        width: 30rem;
-        margin-left: 6%;
-    }
-
-    .section07-app-aurora{
-        height: 60rem;
-    }
-
-    .section07-app-aurora img{
-        width: 30rem;
-        margin-left: 8%;
-    }
-
-    .app-frase h1{
-        font-size: 1.5rem;
-    }
-
-    .app-frase h2{
-        font-size: 1.1rem;
-        line-height: 2;
-    }
-}
-
-
-@media screen and (max-width: 400px){
-    .logo-bar{
-       transform: translateX(-220px);
-    }
-
-    .login-button{
-        transform: translateX(140px);
-    }
-
-    .mobile-menu-icon{
-        transform: translateX(330px);
-    }
-
-    .section01-home{
-        height: 75rem;
-    }
-
-    .section01-home h1{
-        font-size: 2rem;
-        margin-top: 15%;
-    }
-
-    .section01-home h2{
-        font-size: 1.2rem;
-    }
-
-    .div-conta{
-        width: 14rem;
-    }
-
-    .div-conta p{
-        margin-left: -8%;
-    }
-
-    .div-conta input{
-        width: 13rem;
-        margin-left: -8%;
-    }
-
-    .div-conta button{
-        margin-left: -8%;
-    }
-
-    #imagem-section{
-        transform: translate(-80px);
-    }
-
-    .section03-para-você{
-        height: 80rem;
-    }
-
-    .section04-dia-a-dia{
-        height: 83rem;
-    }
-
-    .section04-dia-a-dia img{
-        width: 14rem;
-    }
-
-    .section05-empreendedor img{
-         width: 14rem;
-    }
-
-    .header-area h2{
-        font-size: 1.3rem;
-        transform: translateX(-20px);
-    }
-
-    .arrow{
-        transform: translateX(50px);
-    }
-
-    .section06-seguranca{
-        height: 80rem;
-    }
-
-    .div-left-seguranca img{
-        width: 20rem;
-
+    #title-section06{
+        margin-left: 0;
+        text-align: center;
     }
 
     .div-right-seguranca{
-        display: flex;
+        grid-template-columns: 1fr;
+    }
+
+    .container-sectionapp{
         flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
     }
 
-    .div-compras{
-        height: 30rem;
-        width: 21rem;
+    #celular-app{
+        width: 200px;
     }
 
-    .div-compras img{
-        margin-top: 70%;
+    .texto-app{
+        width: 100%;
     }
 
-    .div-compras h1{
-        font-size: 1.3rem;
+    .div-loja-app{
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
-    .div-compras h2{
-        font-size: 1.1rem;
+    .footer-container{
+        flex-direction: column;
+        gap: 32px;
     }
 
-    .section07-app-aurora{
-       height: 53rem;
+    .footer-social{
+        margin-top: 0;
+        margin-left: 0;
     }
-
-    .app-frase h1{
-        font-size: 1.1rem;
-    }
-
-    .app-frase h2{
-        font-size: 0.9rem;
-    }
-
-    .app-frase h3{
-        font-size: 1.2rem;
-    }
-
-    .app-frase button{
-        width: 12rem;
-        font-size: 1rem;
-    }
-
-    .section07-app-aurora img{
-       transform: translateX(-30px);
-       width: 25rem;
-
-    }
-
-
-
-    
 }
-

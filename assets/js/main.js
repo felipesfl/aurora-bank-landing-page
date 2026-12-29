@@ -61,17 +61,50 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* JS - Menu */
+const mobileToggle = document.querySelector('.mobile-menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+const dropdowns = document.querySelectorAll('.dropdown');
 
-function menuShow() {
-    let menuMobile = document.querySelector('.mobile-menu');
-
-    if (menuMobile.classList.contains('open')) {
-        menuMobile.classList.remove('open');
-        document.querySelector('.icon').src = "assets/images/icons8-cardápio-24.png";
-    } else {
-        menuMobile.classList.add('open');
-        document.querySelector('.icon').src = "assets/images/icons8-letra-x-24.png";
-
-    }
+// Abre e fecha o menu hambúrguer
+if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
+        mobileToggle.classList.toggle('active', isOpen);
+        mobileToggle.setAttribute('aria-expanded', isOpen);
+    });
 }
 
+dropdowns.forEach((dropdown) => {
+    const btn = dropdown.querySelector('.dropdown-btn');
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+    
+        dropdowns.forEach((item) => {
+            if (item !== dropdown) {
+                item.classList.remove('active');
+                item.querySelector('.dropdown-btn').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        const isActive = dropdown.classList.toggle('active');
+        btn.setAttribute('aria-expanded', isActive);
+    });
+});
+
+document.addEventListener('click', () => {
+    dropdowns.forEach((dropdown) => {
+        dropdown.classList.remove('active');
+        dropdown.querySelector('.dropdown-btn').setAttribute('aria-expanded', 'false');
+    });
+});
+
+document.querySelectorAll('.dropdown-menu a').forEach((link) => {
+    link.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+            mobileToggle.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+});

@@ -552,76 +552,6 @@ body {
 }
 
 
-
-/* CSS - Section - Cartôes */
-.section-cartoes {
-    background-color: black;
-    padding: 4rem 0;
-    text-align: center;
-    color: var(--branco);
-}
-
-#title-cartoes{
-    padding-bottom: 2rem;
-}
-
-
-.slider-container {
-    display: flex;
-    transition: transform 0.5s ease;
-    margin-left: 7%;
-}
-
-.cards-cartoes {
-    width: 20rem;
-    height: 32rem;
-    margin: 1rem;
-    padding: 2rem;
-    border-radius: 1.5rem;
-    background: transparent;
-    border: 1px solid var(--cinza02);
-    
-}
-
-
-.cards-cartoes img{
-      margin-left: -12%;
-      width: 25rem;
-}
-
-.cards-cartoes h1{
-    font-weight: 700;
-    font-size: 1.5rem;
-}
-
-.cards-cartoes h2{
-    font-size: 1rem;
-    font-weight: 300;
-}
-
-
-/* CSS - Duvidas -Section */
-.section-duvidas{
-    height: 10rem;
-}
-
-.section-duvidas h1{
-    text-align: center;
-    font-size: 1rem;
-    margin-top: 5%;
-    line-height: 3;
-}
-
-.section-duvidas h2{
-    text-align: center;
-    font-size: 1rem;
-    color: var(--azul01);
-    font-weight: 300;
-}
-
-
-
-
 /* CSS - Rodapé */
 .footer {
     background: var(--preto);
@@ -694,337 +624,211 @@ body {
     opacity: 0.7;
 }
 
-@media screen and (max-width: 1500px){
-     .logo-bar{
-        transform: translateX(-230px);
-     }
-
-     .login-button{
-        transform: translateX(230px);
-     }
-
-     #imagem-section{
-        transform: translate(500px, -615.2px);
-     }
-
-     .div-compras{
-        transform: translateX(-150px);
-     }
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
 }
 
-@media screen and (max-width: 1200px){
-    .nav-list{
-        display: none;
-    }
-      .mobile-menu-icon{
-        display: block;
-        position: absolute;
-        top: 1.5rem;
-        right: 7rem;
-        z-index: 30;
-    }
+.mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--preto);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
 
-    .mobile-menu-icon button{
-        background-color: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-    }
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
 
-    .login-button{
-        margin-right: 10rem;
-    }
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
 
-    .mobile-menu{
-        display: none;
-        position: absolute;
-        top: 3.8rem;
-        right: 1.5rem;
-        background: var(--branco);
-        padding: 1rem 1.2rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        z-index: 29;
-        width: 90%;
-        margin-top: 1%;
-    }
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
 
-    .mobile-menu.open{
-        display: block;
-    }
-
-    .mobile-menu ul {
+@media screen and (max-width: 768px) {
+    .mobile-menu-toggle {
         display: flex;
+        order: 3; 
+    }
+
+    .login-button {
+        order: 2;
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .logo-bar {
+        order: 1;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 64px);
+        background-color: var(--branco);
         flex-direction: column;
-        padding: 1rem 0;
-        margin: 0;
-        list-style: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 16px 24px 32px;
+        overflow-y: auto;
+        border-top: 1px solid var(--cinza-borda);
+        z-index: 999;
     }
 
-    .mobile-menu .nav-item{
-        padding: 0.8rem 1.5rem;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    .nav-links.active {
+        display: flex;
     }
 
-    .mobile-menu .nav-link{
-        display: block;
-        padding: 0.5rem 0;
+    .dropdown {
+        border-bottom: 1px solid var(--cinza-borda);
     }
 
-    .logo-bar{
-        transform: translateX(-400px);
+    .dropdown-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 16px 4px;
+        font-size: 16px;
     }
 
-    .login-button{
-        transform: translateX(450px);
+    .dropdown-menu {
+        position: static;
+        border: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0 0 12px 12px;
+        display: none;
     }
 
-    #imagem-section{
-        transform: translate(300px, -585px);
+    .dropdown.active .dropdown-menu {
+        display: flex;
     }
 
-    .container-sectionapp{
-        width: 50rem;
+    .dropdown-menu a {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+}
+
+
+@media screen and (max-width: 1024px){
+    .navbar-container{
+        justify-content: space-between;
+        gap: 16px
     }
 
-    #celular-app{
-        transform: translateX(-120px);
+    .hero-pessoa-fisica{
+        height: 540px;
     }
 
-    .texto-app{
-        transform: translateX(-200px);
+    .section-cliente,
+    .section-aplicativo{
+        height: auto;
+        padding: 64px 24px;
+    }
+
+    .content{
+        gap: 36px
+    }
+
+    .destaques-grid-section{
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 768px){
+    .navbar-container{
+        padding: 0 16px;
+    }
+
+    .nav-links{
+        display: none;
+    }
+
+    .logo-bar img{
+        height: 52px
+    }
+
+    .hero-pessoa-fisica{
+        height: 460px;
+    }
+
+    .hero-pf-content{
+        padding: 0 24px;
+        text-align: center;
+    }
+
+    .hero-content h1{
+        font-size: 1.7rem;
+        margin: 0 auto 12px;
+    }
+
+    .hero-pf-content p{
+        font-size: 0.95rem;
+        margin: 0 auto 24px;
+    }
+
+    .content{
+        flex-direction: column;
+        gap: 28px;
+        text-align: center;
+    }
+
+    .div-left,
+    .div-right {
+        width: 100%;
+        align-items: center;
+    }
+
+    .div-left img,
+    .div-right img{
+        height: auto;
+        max-height: 360px;
+    }
+
+    .div-right h3,
+    .div-left h3{
+        font-size: 1.5rem;
+    }
+
+    .destaques-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .destaques-item{
+        height: 240px;
     }
 
     .section-beneficios{
-        height: 43rem;
+        width: auto;
+        height: auto;
+        margin: 8px 0;
     }
 
-    .div-compras{
-        width: 53rem;
+    .footer-container{
+        flex-direction: column;
+        gap: 32px;
     }
 
-    .slider-container{
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        transform: translateX(20px);
+    .footer-social{
+        margin-top: 0;
+        margin-left: 0;
     }
 }
-
-@media screen and (max-width: 850px){
-     .login-button{
-        transform: translateX(400px);
-     }
-
-      .login-button button{
-           width: 8rem;
-      }
-
-      .section01-home{
-          height: 78rem;
-      }
-
-      .section01-home h1{
-        font-size: 2.2rem;
-      }
-
-      #imagem-section{
-        width: 67rem;
-         transform: translate(-150px, 48px);
-      }
-
-      .div-conta{
-        margin-left: 30%;
-      }
-
-     .section-clientes{
-        height: 42rem;
-     }
-
-      .div-title h1{
-         font-size: 1.7rem;
-      }
-
-      #title-link{
-        margin-left: 1%;
-      }
-
-      #link-voce{
-         transform: translateX(-50px);
-      }
-
-      .section-clientes02{
-         height: 36rem;
-      }
-
-      .container-sectionapp{
-         width: 35rem;
-      }
-
-      #celular-app{
-        transform: translate(-200px);
-      }
-
-      .texto-app{
-          transform: translateX(-380px);
-      }
-
-      .div-compras{
-          width: 40rem;
-          margin-left: 33%;
-      }
-
-      .div-compras img{
-        margin-top: 40%;
-      }
-
-      .slider-container{
-         transform: translateX(-50px);
-      }
-}
-
-@media screen and (max-width: 550px){
-     .login-button{
-        transform: translateX(150px);
-     }
-
-     .mobile-menu-icon{
-        transform: translateX(60px);
-     }
-
-     .section01-home h1{
-        font-size: 2rem;
-     }
-
-     .div-conta{
-        margin-left: 12%;
-     }
-
-     #imagem-section{
-        transform: translateX(-260px);
-     }
-
-     .section-clientes{
-        height: 70rem;
-     }
-
-     .content{
-        display: flex;
-        flex-direction: column;
-     }
-
-     .section-clientes02{
-         height: 70rem;
-     }
-
-     .content-c{
-        display: flex;
-        flex-direction: column;
-     }
-
-     .container-sectionapp{
-        width: 15rem;
-        height: 47rem;
-        display: flex;
-        flex-direction: column;
-     }
-
-     #celular-app{
-        transform: translateX(20px);
-     }
-
-     .texto-app{
-        width: 300px;
-         transform: translate(10px, -90px);
-     }
-
-     .texto-app h1{
-        width: 100%;
-        font-size: 1.5rem;
-     }
-
-     .div-loja-app{
-        display: flex;
-        flex-direction: column;
-        transform: translateX(50px);
-     }
-
-     .section-beneficios{
-        height: 80rem;
-     }
-
-     .div-compras{
-        width: 30rem
-     }
-
-     .section-cartoes{
-        height: 160rem;
-     }
-
-     #title-cartoes{
-         font-size: 1.7rem;
-     }
-
-     .slider-container{
-          display: flex;
-          flex-direction: column;
-          transform: translateX(30px);
-     }
-}
-
-@media screen and (max-width: 400px){
-      .login-button{
-          transform: translateX(30px);
-      }
-      
-      .section01-home{
-        height: 66rem;
-      }
-
-      .section01-home h2{
-         font-size: 1.2rem;
-      }
-
-      .div-conta{
-         width: 15rem;
-         margin-left: 9%;
-      }
-
-      .div-conta input{
-          width: 12rem;
-      }
-
-      #imagem-section{
-          width: 48rem;
-          transform: translateX(-200px);
-      }
-
-      .section-clientes{
-          height: 83rem;
-      }
-
-      .div-right img{
-          width: 20rem;
-      }
-
-      .div-left-c img{
-           width: 20rem;
-      }
-
-      .div-compras{
-          transform: translateX(-90px);
-          width: 20rem;
-      }
-
-      .slider-container{
-        transform: translateX(-20px);
-      }
-
-      #title-cartoes{
-          font-size: 1.3rem;
-      }
-
-      .cards-cartoes{
-        width: 18rem;
-      }
-}
-

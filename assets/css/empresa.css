@@ -391,7 +391,7 @@ body {
     align-items: stretch;
 }
 
-.section-emprrendedor .div-left img{
+.section-empreendedor .div-left img{
     width: 100%;
     height: 520px;
     object-fit: cover;
@@ -414,7 +414,7 @@ body {
     margin-bottom: 16px;
 }
 
-.section-emprrendedor .card-tag img{
+.section-empreendedor .card-tag img{
     width: 24px;
     height: 24px;
     max-width: 24px;
@@ -696,36 +696,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* CSS - Section Promoções */
-.section-promocoes{
-    height: 30rem;
-}
-
-.section-promocoes h1{
-     text-align: center;
-     padding: 5rem;
-     font-weight: 600;
-}
-
-.section-promocoes button{
-     margin-left: 40%;
-     border: none;
-     background: black;
-     color: var(--branco);
-     font-size: 1.5rem;
-     padding: 1.5rem;
-     border-radius: 2rem;
-}
-
-button span{
-    color: var(--azul01);
-    font-weight: 700;
-    font-size: 2.5rem;
-}
-
-
-
-
 .footer {
     background: #000;
     padding: 60px 6%;
@@ -797,754 +767,237 @@ button span{
     opacity: 0.7;
 }
 
-/* ===== MEDIA QUERIES - Responsive Design ===== */
-
-/* Tablet Landscape - 992px até 1200px */
-@media screen and (max-width: 1200px) and (min-width: 993px){
-    .nav-bar{
-        margin: 0 1rem;
-        gap: 20px;
-    }
-
-    .nav-list ul{
-        gap: 50px;
-    }
-
-    .container-section{
-        width: 70rem;
-    }
-
-    .section-para-empresa{
-        height: auto;
-    }
-
-    .div-empresa-main{
-        width: 85%;
-        margin-left: auto;
-        margin-right: auto;
-        height: auto;
-    }
-
-    .div-empresa-main img{
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .div-empresa-main h1{
-        transform: none;
-    }
-
-    .div-content-empresa{
-        margin-left: 0;
-        justify-content: center;
-    }
-
-    .card-empresa{
-        flex: 0 1 calc(50% - 1rem);
-    }
-
-    .section03-empresa{
-        height: auto;
-        padding: 40px 20px;
-    }
-
-    .content-empresa{
-        flex-direction: column;
-        gap: 40px;
-        padding: 0 20px;
-    }
-
-    .card-empresa-left{
-        width: 100%;
-        height: auto;
-    }
-
-    .card-empresa-left img{
-        width: 100%;
-        margin-top: 0;
-    }
-
-    .card-empresa-right{
-        width: 100%;
-        height: 30rem;
-    }
-
-    .content{
-        gap: 30px;
-        padding: 0 40px;
-    }
-
-    .div-compras{
-        width: 80%;
-        margin-left: auto;
-        margin-right: auto;
-    }
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
 }
 
-/* Tablet Portrait - 768px até 992px */
-@media screen and (max-width: 992px){
-    .nav-bar{
-        padding: 1.5rem 2rem;
-        margin: 0 1rem;
-        gap: 10px;
+.mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--preto);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+@media screen and (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+        order: 3; 
     }
 
-    .nav-list{
+    .login-button {
+        order: 2;
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .logo-bar {
+        order: 1;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 64px);
+        background-color: var(--branco);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 16px 24px 32px;
+        overflow-y: auto;
+        border-top: 1px solid var(--cinza-borda);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .dropdown {
+        border-bottom: 1px solid var(--cinza-borda);
+    }
+
+    .dropdown-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 16px 4px;
+        font-size: 16px;
+    }
+
+    .dropdown-menu {
+        position: static;
+        border: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0 0 12px 12px;
         display: none;
     }
 
-    /* Section Home */
-    .section-home{
-        height: 35rem;
+    .dropdown.active .dropdown-menu {
+        display: flex;
     }
 
-    .container-section{
-        width: 90%;
-        margin: 5% auto 0;
+    .dropdown-menu a {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+}
+
+
+
+@media screen and (max-wdth: 1024px){
+    .navbar-container{
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .hero-pessoa-juridica{
+        height: 540px;
+    }
+
+    .solucoes-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .section-empreendedor .content{
+        gap: 36px;
+    }
+
+    .section-empreendedor:not(.invertida) .div-left,
+    .section-empreendedor.invertida .div-right {
+        flex: 0 0 320px;
+    }
+
+    .section-empreendedor:not(.invertida) .div-left img,
+    .section-empreendedor.invertida .div-right img{
+        height: 420px;
+    }    
+}
+
+@media screen and (max-width: 768px){
+    .navbar-container{
+        padding: 0 16px;
+    }
+
+    .nav-links{
+        display: none;
+    }
+
+    .logo-bar img{
+       height: 52px;
+    }
+
+    .hero-pessoa-juridica{
+        height: 460px;
+    }
+
+    .hero-pj-content{
+        padding: 0 24px;
+        text-align: center;
+    }
+
+    .hero-pj-content h1{
+        font-size: 1.7rem;
+        margin: 0 auto 12px;
+    }
+
+    .card-half{
         height: auto;
+        padding: 28px 24px;
     }
 
-    .section-para-empresa{
-        height: auto;
-        flex-direction: column;
-    }
-
-    #h1-title{
-        margin-top: 2rem;
-        font-size: 1.5rem;
-    }
-
-    .div-empresa-main{
-        width: 90%;
-        margin: 2rem auto;
-        height: auto;
-    }
-
-    .div-empresa-main img{
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .div-empresa-main h1{
-        font-size: 1.8rem;
-        transform: none;
-        margin-top: 1.5rem;
-    }
-
-    .div-empresa-main button{
-        margin-top: 1rem;
-    }
-
-    .div-content-empresa{
-        width: 100%;
-        margin-left: 0;
-        justify-content: center;
-    }
-
-    .card-empresa{
-        flex: 0 1 calc(50% - 1rem);
-        margin: 0.5rem;
-    }
-
-    .section03-empresa{
-        height: auto;
-        padding: 40px 20px;
-    }
-
-    .section03-empresa h1{
-        padding: 2rem;
-        font-size: 1.8rem;
-    }
-
-    .content-empresa{
-        flex-direction: column;
-        gap: 40px;
-        padding: 0 20px;
-    }
-
-    .card-empresa-left{
-        width: 100%;
-        height: auto;
-    }
-
-    .card-empresa-left img{
-        width: 100%;
-        margin-top: 0;
-    }
-
-    .card-empresa-right{
-        width: 100%;
-        height: 30rem;
-    }
-
-    .card-empresa-right h1{
-        margin-left: 0;
-        margin-top: 1rem;
-    }
-
-    /* Section Empresa */
-    .section-empresa{
-        height: auto;
-        padding: 40px 20px;
-    }
-
-    .div-title h1{
-        font-size: 1.5rem;
-    }
-
-    .content{
-        flex-direction: column;
-        gap: 40px;
-        padding: 0 20px;
+    .card-half .card-info{
         max-width: 100%;
     }
 
-    .div-paraempresa h1{
-        font-size: 1.3rem;
-    }
-
-    /* Section Compras */
-    .div-compras{
-        width: 90%;
-        margin: 2rem auto;
-        height: 28rem;
-    }
-
-    .div-compras h1{
-        font-size: 1.8rem;
-    }
-
-    /* Section Promoções */
-    .section-promocoes{
-        height: auto;
-        padding: 2rem;
-    }
-
-    .section-promocoes h1{
-        padding: 2rem;
-        font-size: 1.5rem;
-    }
-
-    .section-promocoes button{
-        margin-left: auto;
-        margin-right: auto;
-        display: block;
-        margin-top: 1rem;
-    }
-}
-
-/* Mobile - 576px até 768px */
-@media screen and (max-width: 768px){
-    .nav-bar{
-        padding: 1rem 1rem;
-        margin: 0;
-    }
-
-    .logo-bar img{
-        width: 50px;
-        height: 50px;
-    }
-
-    #h1-title{
-        font-size: 1.3rem;
-        margin-top: 1rem;
-    }
-
-    .div-empresa-main{
-        width: 95%;
-        margin: 1rem auto;
-    }
-
-    .div-empresa-main h1{
-        font-size: 1.5rem;
-    }
-
-    .card-empresa{
-        flex: 1 1 100%;
-        margin: 0.5rem 0;
-    }
-
-    #title-section{
-        font-size: 1.3rem;
-    }
-
-    .cards-beneficios{
-        padding: 1.5rem;
-        margin: 0.5rem;
-    }
-
-    .section03-empresa h1{
-        padding: 1.5rem;
-        font-size: 1.3rem;
-    }
-
-    .card-empresa-left{
+    .card-imagem-canto{
+        position: relative;
+        right: auto;
+        top: auto;;
+        bottom: auto;
         width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
     }
 
-    .card-empresa-right{
-        height: 25rem;
+    .img-celular img,
+    .img-cartoes img{
+        max-width: 210px;
+        height: auto;
+        transform: scale(1);
     }
 
-    .div-compras{
-        width: 95%;
-        margin: 1rem auto;
-        height: 25rem;
-    }
-
-    .div-compras h1{
-        font-size: 1.3rem;
-    }
-
-    .section-promocoes h1{
-        padding: 1.5rem;
-        font-size: 1.2rem;
-    }
-
-    .section-promocoes button{
-        margin-left: 0;
-        width: 80%;
-    }
-
-    button span{
-        font-size: 1.8rem;
-    }
-}
-
-/* Small Mobile - até 576px */
-@media screen and (max-width: 576px){
-    .nav-bar{
-        padding: 0.8rem 0.5rem;
-        gap: 8px;
-    }
-
-    .logo-bar img{
-        width: 45px;
-        height: 45px;
-    }
-
-    /* Section Home */
-    .section-home{
-        height: 25rem;
-    }
-
-    .container-section h1{
-        font-size: 1.5rem;
-    }
-
-    /* Section Empresa */
-    #h1-title{
-        font-size: 1.1rem;
-        margin-top: 0.8rem;
-    }
-
-    .section-para-empresa{
-        padding: 0;
-    }
-
-    .div-empresa-main{
-        width: 98%;
-        margin: 0.8rem auto;
+    .section-empreendedor {
+        padding: 48px 20px;
         height: auto;
     }
 
-    .div-empresa-main h1{
-        font-size: 1.2rem;
-        margin-top: 1rem;
-    }
-
-    .div-empresa-main button{
-        padding: 8px 30px;
-        font-size: 0.9rem;
-    }
-
-    .div-content-empresa{
+    .section-empreendedor .content{
         flex-direction: column;
+        gap: 28px;
+        text-align: center;
+    }
+
+    .section-empreendedor.invertida .content{
+        flex-direction: column-reverse;
+    }
+
+    .section-empreendedor:not(.invertida) .div-left,
+    .section-empreendedor.invertida .div-right{
+        flex: none;
         width: 100%;
+        max-width: 380px;
     }
 
-    .card-empresa{
-        flex: 1 1 100%;
-        margin: 0.3rem 0;
-        padding: 1.2rem;
+    .section-empreendedor:not(.invertida) .div-left img,
+    .section-empreendedor.invertida .div-right{
+        height: 360px;
     }
 
-    .card-empresa h2{
-        font-size: 0.9rem;
+    .section-empreendedor:not(.invertida) .div-right,
+    .section-empreendedor.invertida .div-left{
+        align-items: center;
     }
 
-    #title-section{
-        font-size: 1.1rem;
-        margin: 1rem 0.5rem;
-    }
-
-    .cards-beneficios{
-        padding: 1rem;
-        margin: 0.3rem;
-    }
-
-    /* Section 03 */
-    .section03-empresa{
-        padding: 1rem;
-    }
-
-    .section03-empresa h1{
-        padding: 1rem;
-        font-size: 1.1rem;
-    }
-
-    .content-empresa{
-        gap: 20px;
-        padding: 0 10px;
-    }
-
-    .card-empresa-left{
-        width: 100%;
-    }
-
-    .card-empresa-right{
-        height: 20rem;
-    }
-
-    .card-empresa-right h1{
-        font-size: 1.1rem;
-        margin-top: 0.8rem;
-    }
-
-    #notificacao1,
-    #notificacao2,
-    #notificacao3{
-        transform: none;
-    }
-
-    /* Section Empresa */
-    .section-empresa{
-        padding: 1rem;
-    }
-
-    .div-title h1{
-        font-size: 1.1rem;
-    }
-
-    .div-title h2{
-        font-size: 0.8rem;
-    }
-
-    .content{
-        flex-direction: column;
-        gap: 20px;
-        padding: 0 10px;
-    }
-
-    .div-paraempresa h1{
-        font-size: 1rem;
-    }
-
-    .div-paraempresa h2{
-        font-size: 0.85rem;
-    }
-
-    /* Section Compras */
-    .section-compras{
-        height: auto;
-        padding: 1rem;
-    }
-
-    .div-compras{
-        width: 98%;
-        margin: 0.8rem auto;
-        height: 20rem;
-    }
-
-    .div-compras img{
-        margin-top: 15%;
-    }
-
-    .div-compras h1{
-        font-size: 1.1rem;
-    }
-
-    .div-compras h2{
-        font-size: 0.8rem;
-    }
-
-    /* Section Promoções */
-    .section-promocoes{
-        padding: 1rem;
-    }
-
-    .section-promocoes h1{
-        padding: 1rem;
-        font-size: 1rem;
-    }
-
-    .section-promocoes button{
-        width: 90%;
-        padding: 1rem;
-        font-size: 1.2rem;
-    }
-
-    button span{
+    .section-empreendedor h3{
         font-size: 1.5rem;
     }
-
-    /* Footer */
-    .footer{
-        padding: 30px 3%;
-    }
-
+    
     .footer-container{
-        gap: 15px;
-    }
-
-    .footer-cool{
-        min-width: 120px;
-    }
-
-    .footer-cool h3{
-        font-size: 13px;
-    }
-
-    .footer-cool a{
-        font-size: 11px;
-    }
-}
-
-@media screen and (max-width: 1500px){
-     .logo-bar{
-         transform: translateX(-300px);
-     }
-
-     .login-button{
-        transform: translateX(300px);
-     }
-
-     #imagem-section{
-        transform: translate(500px, -545px);
-     }
-
-     .card-empresa-left{
-        transform: translateX(-50px);
-     }
-
-     .card-empresa-right{
-         transform: translateX(-80px);
-     }
-
-     .div-compras{
-        transform: translateX(-150px);
-     }
-}
-
-@media screen and (max-width: 1200px){
-    .nav-list{
-        display: none;
-    }
-      .mobile-menu-icon{
-        display: block;
-        position: absolute;
-        top: 1.5rem;
-        right: 7rem;
-        z-index: 30;
-    }
-
-    .mobile-menu-icon button{
-        background-color: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-    }
-
-    .login-button{
-        margin-right: 10rem;
-    }
-
-    .mobile-menu{
-        display: none;
-        position: absolute;
-        top: 3.8rem;
-        right: 1.5rem;
-        background: var(--branco);
-        padding: 1rem 1.2rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        z-index: 29;
-        width: 90%;
-        margin-top: 1%;
-    }
-
-    .mobile-menu.open{
-        display: block;
-    }
-
-    .mobile-menu ul {
-        display: flex;
         flex-direction: column;
-        padding: 1rem 0;
-        margin: 0;
-        list-style: none;
+        gap: 32px
     }
 
-    .mobile-menu .nav-item{
-        padding: 0.8rem 1.5rem;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .mobile-menu .nav-link{
-        display: block;
-        padding: 0.5rem 0;
-    }
-
-    .logo-bar{
-        transform: translateX(-200px);
-    }
-
-    #imagem-section{
-        transform: translate(380px, -510px);
-    }
-
-    .content-empresa{
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        margin-left: 10%;
-    }
-
-    .card-empresa-left{
-        width: 20rem;
-        
-    }
-
-    .card-empresa-left img{
-        margin-top: -43%;
-    }
-
-    .card-empresa-right{
-        width: 42rem;
-        height: 41rem;
-    }
-
-    .card-empresa-right h1{
-        margin-left: -5%;
-        color: black;
-    }
-
-    .div-compras{
-        margin-left: 23%;
+    .footer-social{
+        margin-top: 0;
+        margin-left: 0;
     }
 }
-
-@media screen and (max-width: 850px){
-     .mobile-menu-icon{
-        transform: translateX(50px);
-    }
-
-    .section01-home{
-        height: 78rem;
-    }
-
-    .section01-home h1{
-        font-size: 2rem;
-    }
-
-    #imagem-section{
-        transform: translate(-100px);
-    }
-
-    .content-empresa{
-        display: flex;
-        flex-direction: column;
-    }
-
-    .card-empresa-left{
-        height: 40rem;
-    }
-
-    .card-empresa-left img{
-        margin-top: -10%;
-    }
-
-
-}
-
-@media screen and (max-width: 550px){
-    .nav-bar{
-        height: 2rem;
-    }
-
-    .logo-bar{
-        transform: translateX(-200px);
-    }
-
-    .logo-bar img{
-        width: 90px;
-        height: 90px;
-    }
-
-    .login-button{
-        transform: translateX(250px);
-    }
-
-    #imagem-section{
-        transform: translateX(-250px);
-    }
-
-    .card-empresa-left{
-        height: 35rem;
-    }
-
-    .card-empresa-left img{
-        margin-top: -5%;
-    }
-
-    .card-empresa-left h1{
-        font-size: 1.5rem;
-    }
-
-    .card-empresa-right{
-        width: 20rem;
-        height: 30rem;
-        transform: translateX(-45px);
-    }
-
-    #link-voce{
-        transform: translateX(-5px);
-    }
-
-    .div-right img{
-        width: 18rem;
-    }
-
-    .div-compras{
-        transform: translateX(-120px);
-    }
-
-}
-
-@media screen and (max-width: 400px){
-      .div-conta{
-        width: 15rem;
-        transform: translate(-10px);
-      }
-
-      .div-conta input{
-          width: 13rem;
-      }
-
-      #imagem-section{
-        width: 60rem;
-        transform: translate(-200px, 123px);
-      }
-
-      .content-empresa{
-        transform: translateX(30px);
-      }
-
-      .div-compras{
-        transform: translate(-80px);
-      }
-
-      .section-promocoes button{
-        margin-left: 5%;
-      }
-}
-
