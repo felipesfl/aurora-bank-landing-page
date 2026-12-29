@@ -165,7 +165,7 @@ body {
 }
 
 /* CSS - Section Home */
-hero-pessoa-juridica{
+.hero-pessoa-juridica{
     position: relative;
     width: 100%;
     height: 700px;
@@ -244,180 +244,361 @@ hero-pessoa-juridica{
     transform: translateY(-2px);
 }
 /* CSS - Section Para sua Empresa */
-#h1-title{
-    text-align: center;
-    margin-top: 5%;
+.solucoes-section {
+    max-width: 1120px;
+    margin: 80px auto;
+    padding: 0 24px;
 }
 
-.section-para-empresa{
-    height: 80rem;
-    display: flex;
-    flex-wrap: wrap;
+.solucoes-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 24px;
 }
 
-.div-empresa-main{
-    height: 35rem;
-    width: 70rem;
-    background: var(--azul01);
-    margin-left: 22%;
-    margin-top: 5%;
-    border-radius: 2rem;
-}
-
-.div-empresa-main img{
-     width: 55rem;
-     margin-left: 35%;
-}
-
-.div-empresa-main img:hover{
-     transform: scale(1.1);
-}
-
-.div-empresa-main h1{
-    color: var(--branco);
-    font-size: 2.2rem;
-    margin-left: 5%;
-     transform: translateY(-570px);
-}
-
-.div-empresa-main button{
-    text-decoration: none;
-    border: none;
-    border-radius: 1rem;
-    padding: 10px 60px;
-    margin-left: 5%;
-    margin-top: 3.5%;
+.solucao-card{
     background-color: var(--branco);
-    color: var(--azul01);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.div-content-empresa{
+.solucao-card:hover{
+    transform: translateY(-4px);
+}
+
+.card-info{
+    position: relative;
+    max-width: 480px;
+    z-index: 2;
+}
+
+.card-tag{
     display: flex;
-    flex-wrap: wrap;
-    height: 100%;
-    width: 100%;
-    margin-top: 5%;
-    margin-left: 17%;
-}
-.card-empresa{
-    flex: 1 1 1 200px;
-    margin: 10px;
-    height: 12rem;
-    width: 18rem;
-    margin: 0.5rem;
-    padding: 2rem;
-    border-radius: 1.5rem;
-    background: var(--azul04);
-    margin-left: 4%;
-}
-
-.card-empresa img{
-    width: 2.2rem;
-}
-
-.card-empresa h2{
-    line-height: 1.9rem;
-}
-
-
-/* CSS - Section 03 */
-.section03-empresa{
-   height: 60rem;
-   
-}
-
-.section03-empresa h1{
-    text-align: center;
-    padding: 4rem;
-    color: var(--branco);
-}
-
-.content-empresa{
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 80px;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 16px;
 }
 
-.div-left-{
-    flex: 1;
+.card-tag img{
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.card-info h3{
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.card-link{
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   text-decoration: none;
+   font-size: 0.9rem;
+   font-weight: 700;
+   color: var(--preto);
+   transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.card-link:hover{
+    color: var(--azul01);
+    gap: 12px;
+}
+
+.card-link img{
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    display: block;
+}
+
+.card-half{
+    padding: 36px 32px;
+    height: 280px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    justify-content: center;
+}
+
+.card-half .card-info{
+    padding: 0;
+    max-width: 240px;
+}
+
+.card-imagem-canto{
+    position: absolute;
+    pointer-events: none;
+}
+
+.img-celular{
+    right: 0;
+    bottom: 0;
+    width: 260px;
+}
+
+.img-celular img{
+    width: 100%;
+    display: block;
+    transform: scale(0.8);
+    transform-origin: bottom right;
+}
+
+.img-cartoes{
+    right: -10px;
+    bottom: -10px;
+    top: -10px;
+    display: flex;
     align-items: center;
-    
-    
 }
 
-.card-empresa-left{
-    width: 20rem;
-    height: 40rem;
-    background: var(--azul01);
-    border-radius: 2rem;
+.img-cartoes img{
+    height: 100%;
+    width: auto;
+    display: block;
+    transform: scale(1.0);
+    transform-origin: center right;
+}
+/* CSS - Section 03 */
+.section-empreendedor{
+    padding: 80px 24px;
+    background-color: var(--branco);
+    height: 50rem;
 }
 
-.card-empresa-left img{
-    width: 20rem;
-    margin-top: -50%;
-    border-radius: 2rem;
+.section-emprrendedor.content{
+    max-width: 1080px;
+    padding: 0;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 64px;
 }
 
-.card-empresa-right{
-    width: 60rem;
-    height: 40rem;
-    background-image: url("../images/roupas.jpg");
-    border-radius: 2rem;
-    background-size: cover;
-   background-position: center right;
-   background-repeat: no-repeat;
+.section-empreendedor .div-left{
+    flex: 0 0 300px;
+    border-radius: 24px;
+    overflow: hidden;
+    align-items: stretch;
 }
 
-.card-empresa-right h1{
-    color: var(--azul01);
-    margin-top: 5%;
-    margin-left: -55%;
+.section-emprrendedor .div-left img{
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
 }
 
 .div-right{
     flex: 1;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    
 }
 
-#title-section{
-    margin-top: 5.5rem;
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 3rem;
+.card-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
 }
+
+.section-emprrendedor .card-tag img{
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+
+}
+
+.card-tag span{
+   font-size: 0.95rem;
+   font-weight: 600;
+   color: var(--azul01);
+   white-space: nowrap;
+}
+
+.div-right h3{
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px
+}
+
+.div-right p{
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--cinza);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.btn-intro-pj{
+    display: inline-block;
+    background-color: var(--azul01);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-intro-pj:hover{
+    background-color: var(--azul02);
+    transform: translateY(-2px);
+}
+
+
+.section-empreendedor {
+    padding: 80px 24px;
+    background-color: var(--branco);
+}
+
+.section-empreendedor .content {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+.section-empreendedor:not(.invertida) .div-left {
+    flex: 0 0 380px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.section-empreendedor:not(.invertida) .div-left img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.section-empreendedor:not(.invertida) .div-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.section-empreendedor.invertida .div-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.section-empreendedor.invertida .div-right {
+    flex: 0 0 380px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.section-empreendedor.invertida .div-right img {
+    width: 100%;
+    max-width: 100%;
+    height: 520px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.section-empreendedor .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.section-empreendedor .card-tag img {
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.section-empreendedor .card-tag span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--azul01);
+    white-space: nowrap;
+}
+
+.section-empreendedor h3 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.section-empreendedor p {
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--cinza);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 480px;
+}
+
+.btn-intro-pj {
+    display: inline-block;
+    background-color: var(--azul01);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-intro-pj:hover {
+    background-color: var(--azul02);
+    transform: translateY(-2px);
+}
+
 
 .section-beneficios{
     height: 24rem;
     display: flex;
     flex-wrap: wrap;
     padding: 1.5rem;
-
 }
 
 .cards-beneficios{
-    flex: 1 1  200px;
-    margin: 30px;
-    height: 12rem;
-    width: 12rem;
+    flex: 1 1 100px;
+    margin: 10px;
+    border: 1px solid var(--cinza);
+    height: 14rem;
+    width: 3rem;
     margin: 1rem;
     padding: 2rem;
-    border-radius: 1.5rem;
-    background: var(--azul04);
-    margin-left: 4%;
+    border-radius: 3.5rem;
 }
 
-.cards-beneficios h2{
+.cards-benefiicios h2{
     line-height: 1.9rem;
 }
-
 
 #title-beneficios{
     margin-top: 5%;
@@ -430,132 +611,89 @@ hero-pessoa-juridica{
     font-size: 1rem;
 }
 
-#image-section{
-    width: 2.2rem;
-}
-
-
-/* CSS - Section 04 */
-.section-empresa{
-    height: 50rem;
-    padding: 80px 20px;
-    margin-top: 3%;
-}
-
-
-.div-title{
-    text-align: center;
-    margin-bottom: 80px;
-}
-
-.div-title h2{
-    display: block;
-    font-size: 1rem;
-    font-weight: 300;
-    margin-bottom: 10px;;
-}
-
-.div-title h1{
-    font-size: 2rem;
-    font-weight: 600;   
+/* CSS - Section - Compras */
+.section-aplicativo{
+    padding: 80px 24px;
+    background-color: var(--branco);
+    height: 40rem;
 }
 
 .content{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 60px;
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
-    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    gap: 56px;
 }
 
 .div-left{
-    flex: 1 ;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
+    flex: 1;
+    overflow: hidden;
 }
 
-#title-link{
-    font-size: 1.5rem;
-     margin-left: 12%;
-}
-
-#link-voce{
-    color: var(--azul03);
-    font-size: 1rem;
-    font-weight: 300;
-    transform: translateX(-12%);
-    display: flex;
-    justify-content: center;
-    
-}
-
-.div-right img{
+.div-left img{
     width: 100%;
-    max-width: 400px;
-}
-
-.div-paraempresa h1{ 
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-}
-
-.div-paraempresa h2{
-    font-size: 1rem;
-    font-weight: 300;
-    max-width: 350px;
-    margin-bottom: 23px;
+    height: 500px;
+    object-fit: cover;
+    display: block;
 }
 
 .div-right{
     flex: 1;
     display: flex;
-    justify-content: center;
-    
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.div-right img{
-    width: 100%;
-    max-width: 400px;
-    object-fit: cover;
+.card-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
-/* CSS - Section - Compras */
-.section-compras{
-    height: 40rem;
+.card-tag img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
 }
 
-.div-compras{
-    height: 33rem;
-    width: 70rem;
-    background: linear-gradient(rgba(100, 100, 100, 0.45), rgba(29, 29, 29, 0.45)), url("../images/smiley-man-working-from-home-laptop.jpg");
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
-    margin-left: 25%;
-    border-radius: 2rem;
-
+.card-tag span{
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--azul01);
 }
 
-.div-compras img{
-    margin-top: 30%;
-    margin-left: 10%;
+.div-right h3{
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1.3;
+    margin-bottom: 16px;
 }
 
-.div-compras h1{
+.div-right p{
+   font-size: 0.98rem;
+   font-weight: 400;
+   color: var(--cinza);
+   line-height: 1.6;
+   margin-bottom: 28px;
+}
+
+.btn-intro-pf{
+    display: inline-block;
+    background-color: var(--azul01);
     color: var(--branco);
-    margin-left: 10%;
-    font-weight: 500;
-
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.div-compras h2{
-    color: var(--branco);
-    margin-left: 10%;
-    font-weight: 300;
+.btn-intro-pf:hover{
+    background-color: var(--azul02);
+    transform: translateY(-2px);
 }
 
 /* CSS - Section Promoções */
